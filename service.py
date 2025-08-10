@@ -7,6 +7,13 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from sentence_transformers import SentenceTransformer
 import numpy as np
+from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # tighten later
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 APP_TITLE = "Job Role Classifier API"
 APP_VERSION = "1.0.0"
